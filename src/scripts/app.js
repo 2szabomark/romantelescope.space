@@ -36,14 +36,14 @@ var CONFIRMED = {
   tcm1: true,        // first mid-course correction burn — NASA blog, Aug 31, 2026
   tcm2: false,       // second trim burn (date not announced)
   wfiActive: true,   // Wide Field Instrument powered on — NASA blog, Sep 15, 2026
-  arrived: false,    // halo-orbit insertion confirmed
+  arrived: true,     // arrival at operational orbit around L2 — NASA blog, Dec 11, 2026
   firstImages: false // first public images released
 };
 var PLAN = {
   deployWindow: 7,   // "within days" — after this the remaining deploys show "expected any day"
   camWake: 14,       // NASA commissioning page: WFI powers on "in a couple of weeks" — chip switches to "activation window"
   camActive: 35,     // end of NASA's "weeks 2-5" window — camera shown as likely active (unconfirmed)
-  arrive: 90         // ~90-day cruise — onStation() flips on this date even without confirmation
+  arrive: 103        // Dec 11 (day 103) = NASA arrival announcement; "days on station" counts from here
 };
 function onStation(d) { return CONFIRMED.arrived || d >= PLAN.arrive; }
 function frac(d) { if (d <= 0) return 0; return (1 - Math.exp(-Math.min(d, CRUISE) / TAU)) / NORM; }
