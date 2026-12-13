@@ -36,7 +36,7 @@ var CONFIRMED = {
   tcm1: true,        // first mid-course correction burn — NASA blog, Aug 31, 2026
   tcm2: false,       // second trim burn (date not announced)
   wfiActive: true,   // Wide Field Instrument powered on — NASA blog, Sep 15, 2026
-  arrived: false,    // halo-orbit insertion confirmed
+  arrived: true,     // halo-orbit insertion / arrival at L2 — NASA blog, Dec 11, 2026
   firstImages: false // first public images released
 };
 var PLAN = {
