@@ -753,6 +753,23 @@ setInterval(applyStage, 600000);
 tickHero();
 setInterval(tickHero, 1000);
 
+// ---------- chapters: a link to a module inside a closed chapter opens it ----------
+function openChapterFor(hash) {
+  var el = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+  if (!el) return null;
+  var ch = el.closest ? el.closest("details.chapter") : null;
+  if (ch && !ch.open) ch.open = true;
+  return el;
+}
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var el = openChapterFor(a.getAttribute("href"));
+  if (el) { e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); }
+});
+window.addEventListener("hashchange", function () { var el = openChapterFor(location.hash); if (el) el.scrollIntoView(); });
+if (location.hash) { var hashEl = openChapterFor(location.hash); if (hashEl) hashEl.scrollIntoView(); }
+
 // relayout the responsive SVGs when crossing the phone breakpoint
 if (mobMQ.addEventListener) {
   mobMQ.addEventListener("change", function (e) {

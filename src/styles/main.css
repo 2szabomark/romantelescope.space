@@ -123,6 +123,39 @@
   .chip.live{color:var(--ok);border-color:rgba(126,226,168,.5)}
   .mod .lead{color:var(--dim);margin:6px 0 18px;max-width:70ch}
   .mod .lead b{color:var(--ink);font-weight:600}
+
+  /* ------- chapters: launch / cruise / at L2 (collapsible groups of modules) ------- */
+  .chapter{border-bottom:1px solid var(--line)}
+  .chapter > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;
+    padding:30px 0 26px;
+  }
+  .chapter > summary::-webkit-details-marker{display:none}
+  .chapter > summary::after{
+    content:"+";margin-left:auto;flex:none;
+    width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--amber);font-weight:700;font-size:1.3rem;line-height:1;
+  }
+  .chapter[open] > summary::after{content:"\2013"}
+  .chapter > summary:hover .ch-t,.chapter > summary:focus-visible .ch-t{color:var(--amber)}
+  .chapter > summary:hover::after{border-color:var(--amber)}
+  .ch-num{
+    flex:none;font-size:.8rem;font-weight:700;color:var(--amber);
+    border:1px solid rgba(255,180,84,.5);border-radius:4px;padding:2px 8px;
+    font-variant-numeric:tabular-nums;
+  }
+  .ch-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .ch-t{margin:0;font-size:clamp(1.5rem,3.2vw,2rem);font-weight:700;letter-spacing:-0.02em;line-height:1.1}
+  .ch-s{color:var(--dim);font-size:.9rem}
+  .chapter[open] > summary{border-bottom:1px solid var(--line)}
+  /* the chapter's own bottom rule replaces the last module's */
+  .chapter > .mod:last-of-type{border-bottom:none;padding-bottom:30px}
+  .mod{scroll-margin-top:48px}
+  @media (max-width:640px){
+    .chapter > summary{gap:12px;padding:24px 0 20px}
+    .ch-s{font-size:.84rem}
+  }
   figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;
     background:linear-gradient(180deg, var(--bg2), var(--bg));}
   figure svg{display:block;width:100%;height:auto}
